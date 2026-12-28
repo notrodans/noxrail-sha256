@@ -5,7 +5,7 @@ go 1.26.12
 require (
 	github.com/mymmrac/telego v1.14.0
 	github.com/notrodans/noxrail/telegram/bot v0.1.0
-	go.etcd.io/bbolt v1.4.3
+	go.etcd.io/bbolt v1.5.1
 )
 
 require (
