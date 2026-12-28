@@ -8,7 +8,7 @@
 /**/AGENTS.md @notrodans
 /**/CONTEXT.md @notrodans
 /LICENSE @notrodans
-/.coverage-floors.tsv @notrodans
-/.python-version @notrodans
+/codecov.yml @notrodans
+/mise.toml @notrodans
 /.rumdl.toml @notrodans
-/.githooks/ @notrodans
+/hk.pkl @notrodans

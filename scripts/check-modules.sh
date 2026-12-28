@@ -16,7 +16,7 @@ while IFS= read -r dir; do
                 go mod tidy -diff
                 go mod verify
                 ;;
-            lint) GOWORK="$root/go.work" "${GOLANGCI_LINT:-$root/.tools/bin/golangci-lint}" run --config "$root/.golangci.yml" ./... ;;
+            lint) GOWORK="$root/go.work" "${GOLANGCI_LINT:-golangci-lint}" run --config "$root/.golangci.yml" ./... ;;
             test)
                 go test -mod=readonly -count=1 ./...
                 mkdir -p "$root/.tools/coverage"
@@ -38,7 +38,7 @@ while IFS= read -r dir; do
                 # Invoke the selected compiler directly rather than a wrapper whose
                 # exec may otherwise report a different toolchain to go/packages.
                 goroot=$(go env GOROOT)
-                PATH="$goroot/bin:$PATH" GOTOOLCHAIN=local "${GOVULNCHECK:-$root/.tools/bin/govulncheck}" ./...
+                PATH="$goroot/bin:$PATH" GOTOOLCHAIN=local "${GOVULNCHECK:-govulncheck}" ./...
                 ;;
             *) echo "unknown module check: $mode" >&2; exit 2 ;;
         esac

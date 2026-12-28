@@ -23,7 +23,7 @@ go get github.com/notrodans/noxrail/telegram/store/redis@v0.1.0
 Run the repository quality gates from its root:
 
 ```sh
-make check
+mise run check
 ```
 
 See [CONTRIBUTING.md](CONTRIBUTING.md) for tooling, isolated fixtures, compatibility

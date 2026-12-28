@@ -6,38 +6,25 @@ and the relevant module's `AGENTS.md`, `CONTEXT.md` and `VOCABULARY.md` before c
 
 ## Develop
 
-Go 1.26.12 or newer, Python 3.14.10 (see `.python-version`), Git with SHA-256 support,
-GNU Make, Bash, jq, curl, tar, sha256sum, shellcheck and redis-server are required
-for the Linux amd64 quality runner. Run `make tools` to install pinned and
-checksum-verified engineering tools into `.tools`, outside product modules.
-Go tests also run directly on supported Go platforms; the Redis integration
-fixture uses an isolated Unix socket.
+Go 1.26.12 or newer, [mise](https://mise.jdx.dev/), Git with SHA-256 support, GNU Make,
+Bash, jq and redis-server are required. The pinned development tools live in `mise.toml`;
+GitHub Actions use their official pinned actions. Product Go modules have no tooling dependencies.
 
 ```sh
-git switch -c feat/my-change
-make fmt
-make check
+mise install
+mise run hooks
+mise run check
 ```
 
-`make check` runs manifest verification, lint (including depguard), dependency
-graph checks and negative policy fixtures, standalone and workspace tests/builds,
-race detection, coverage, API and released-adapter compatibility, CI lint,
-vulnerability scans, and agent/documentation checks. Checks do not
-format or rewrite committed manifests; run `make fmt` explicitly. Run
-`make fuzz` to exercise callback encoding with the native Go fuzzer.
+The `hk.pkl` hooks run fast staged-file checks before commit and whole-project Go checks
+before push. Hooks are optional; protected GitHub checks enforce the same contracts.
+Use `mise run fix` for explicit formatting. `make check` can also run with the pinned tools
+on PATH.
 
-Run `make coverage` for per-module production statement coverage and changed-line
-coverage. Profiles and Cobertura/Markdown reports are written under `.tools/coverage`.
-The committed `.coverage-floors.tsv` records a non-decreasing floor by module;
-raise it as coverage improves, never lower it to pass a check. `diff-cover` requires
-80% coverage of changed executable production lines against `origin/main` (CI uses
-the PR's actual base revision). Examples and the shared test harness are excluded
-from production totals, and tests still compile and run.
-
-Use `make hooks` to opt in to repository-local Git hooks. Pre-commit scans only
-staged file contents for formatting; pre-push runs the existing Make
-checks. Hooks are convenience, not a bypass of protected CI. Keep the aggregate
-check current instead of introducing a second toolchain configuration.
+Native Go coverage profiles are uploaded to [Codecov](https://app.codecov.io/gh/notrodans/noxrail)
+using the official action and OIDC. `codecov.yml` specifies project coverage targets for
+modules and 80% patch coverage; examples and the test harness are excluded from production
+totals. Local `make test` produces the raw profiles under `.tools/coverage`.
 
 ## Changes and review
 
@@ -47,7 +34,8 @@ check current instead of introducing a second toolchain configuration.
 - Keep unrelated packages independent. The bot module must not depend (even
   transitively) on bbolt, go-redis, MTProto or applications. Store adapters depend
   on the `dialogue.Store` contract; the shared `storetest` suite is test-only.
-  Add a new module to `go.work` and specify its dependency policy explicitly.
+  Add a new module to `go.work`, specify its dependency policy, and include it
+  in the lint, vulnerability and coverage Actions.
 - Preserve synchronous admission and successful-prefix acknowledgement; test
   durable application recovery separately from Telegram external effects.
   Use local fixtures rather than real Telegram credentials.

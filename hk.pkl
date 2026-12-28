@@ -1,0 +1,39 @@
+amends "package://github.com/jdx/hk/releases/download/v2.19.0/hk@2.19.0#/Config.pkl"
+import "package://github.com/jdx/hk/releases/download/v2.19.0/hk@2.19.0#/Builtins.pkl"
+
+local fast = new Mapping<String, Step> {
+    ["gofmt"] {
+        glob = List("**/*.go")
+        check = "test -z \"$(gofmt -l {{ files }})\""
+    }
+    ["rumdl"] = Builtins.rumdl
+    ["typos"] = Builtins.typos
+    ["arbitre"] = Builtins.arbitre
+}
+
+local all = (fast) {
+    ["go"] {
+        check = "make verify lint architecture test"
+    }
+    ["agnix"] {
+        check = "agnix --strict ."
+    }
+    ["links"] {
+        glob = List("**/*.md", "*.md")
+        check = "lychee --offline --no-progress {{ files }}"
+    }
+}
+
+hooks {
+    ["pre-commit"] {
+        fix = false
+        stash = "git"
+        steps = fast
+    }
+    ["pre-push"] {
+        steps = all
+    }
+    ["check"] {
+        steps = all
+    }
+}

@@ -1,0 +1,27 @@
+coverage:
+  status:
+    project:
+      default:
+        target: auto
+        threshold: 1%
+      bot:
+        target: 74%
+        paths:
+          - telegram/bot/
+      bbolt:
+        target: 77%
+        paths:
+          - telegram/store/bbolt/
+      redis:
+        target: 84%
+        paths:
+          - telegram/store/redis/
+    patch:
+      default:
+        target: 80%
+ignore:
+  - '**/examples/**'
+  - '**/dialogue/storetest/**'
+  - '**/*_test.go'
+fixes:
+  - 'github.com/notrodans/noxrail/::'

@@ -15,6 +15,6 @@ What changes for current importers, persisted state, or protocol behavior?
 ## Verification
 
 - [ ] Applicable local gates passed; exact gaps are listed.
-- [ ] Module coverage floors were not lowered; changed production lines are tested.
+- [ ] Codecov targets were not weakened; changed production lines are tested.
 - [ ] Relevant module documentation and changelog are current.
 - [ ] No changes to guards, ownership or release policy without justification.

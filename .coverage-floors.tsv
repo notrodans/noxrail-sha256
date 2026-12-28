@@ -1,4 +1,0 @@
-# Module	minimum statement coverage (%)
-telegram/bot	74
-telegram/store/bbolt	77
-telegram/store/redis	84

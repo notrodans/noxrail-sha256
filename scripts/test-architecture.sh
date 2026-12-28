@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 set -euo pipefail
 cd "$(dirname "${BASH_SOURCE[0]}")/.."
-root=$PWD
+linter=$(command -v golangci-lint)
 tmp=$(mktemp -d)
 trap 'rm -rf -- "$tmp"' EXIT
 cp -R telegram go.work go.work.sum .golangci.yml scripts "$tmp/"
@@ -19,7 +19,7 @@ rejects() {
 
 depguard() (
     cd "$tmp/telegram/bot"
-    GOWORK="$tmp/go.work" "$root/.tools/bin/golangci-lint" run --enable-only=depguard --config "$tmp/.golangci.yml" ./...
+    GOWORK="$tmp/go.work" "$linter" run --enable-only=depguard --config "$tmp/.golangci.yml" ./...
 )
 
 printf 'package dialogue\nimport _ "github.com/notrodans/noxrail/telegram/bot/ui"\n' > "$tmp/telegram/bot/dialogue/violation.go"
