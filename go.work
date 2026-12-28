@@ -1,0 +1,7 @@
+go 1.26.11
+
+use (
+ ./telegram/bot
+ ./telegram/store/bbolt
+ ./telegram/store/redis
+)
