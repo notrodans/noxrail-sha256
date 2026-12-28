@@ -3,6 +3,27 @@
 Go libraries for building Telegram-first applications. Noxrail uses Telego for HTTP Bot API
 and provides synchronous update ingress, typed interaction helpers and optional dialogue stores.
 
+## Install
+
+Use Go 1.26.11 or newer. While the repository is private, configure GitHub
+credentials with read access and keep the module path out of public Go proxies:
+
+```sh
+export GOPRIVATE=github.com/notrodans/noxrail
+go get github.com/notrodans/noxrail/telegram/bot@v0.1.0
+```
+
+Optional persistence adapters are independent modules:
+
+```sh
+go get github.com/notrodans/noxrail/telegram/store/bbolt@v0.1.0
+go get github.com/notrodans/noxrail/telegram/store/redis@v0.1.0
+```
+
+Use the existing Git credential helper (for GitHub CLI, `gh auth setup-git`)
+with an account authorized for the private repository. Never embed credentials
+in module URLs or manifests.
+
 ## Develop
 
 Use Go 1.26.11 or newer. From the repository root:
@@ -44,9 +65,10 @@ the bot has no outgoing webhook configured.
 - [telegram/store/bbolt](telegram/store/bbolt/CONTEXT.md): persistent local dialogue state.
 - [telegram/store/redis](telegram/store/redis/CONTEXT.md): optional Redis dialogue state.
 
-The modules resolve each other locally using go.work and the adapter modules'
-pre-release local replacements. The Go import prefix is
-github.com/notrodans/noxrail. Each module has its own go.mod.
+The repository's `go.work` resolves the local modules together. Each module has
+its own `go.mod` and independently versioned Git tags. Test a module outside the
+workspace with `GOWORK=off go test -mod=readonly ./...` from its directory.
+Release tags follow the module directory, for example `telegram/bot/v0.1.0`.
 
 The dialogue example uses in-memory presentation state and does not create a durable
 commercial record. Choose a persistent store for state that must survive restart.

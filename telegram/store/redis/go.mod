@@ -3,7 +3,7 @@ module github.com/notrodans/noxrail/telegram/store/redis
 go 1.26.11
 
 require (
-	github.com/notrodans/noxrail/telegram/bot v0.0.0
+	github.com/notrodans/noxrail/telegram/bot v0.1.0
 	github.com/redis/go-redis/v9 v9.23.0
 )
 
@@ -26,6 +26,3 @@ require (
 	golang.org/x/arch v0.0.0-20210923205945-b76863e36670 // indirect
 	golang.org/x/sys v0.50.0 // indirect
 )
-
-// Local development before the first bot module release.
-replace github.com/notrodans/noxrail/telegram/bot => ../../bot
