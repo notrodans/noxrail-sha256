@@ -139,7 +139,7 @@ jobs:
           strict-collection: true
       - uses: agent-sh/agnix@ff046add8e535ca533e389d4b548adc20f91bbd2 # v0.68.0
         with:
-          version: '0.68.0'
+          version: v0.68.0
           strict: true
       - uses: crate-ci/typos@530a344fe896d73d3051f14d9985d10463c95fba # v1.53.0
       - uses: rvben/rumdl@fd5cb6dbca46cf91637c55567dbda6bfcdc20b06 # v0.4.4
