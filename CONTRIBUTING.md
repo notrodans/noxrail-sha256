@@ -6,11 +6,12 @@ and the relevant module's `AGENTS.md`, `CONTEXT.md` and `VOCABULARY.md` before c
 
 ## Develop
 
-Go 1.26.12 or newer, Git with SHA-256 support, GNU Make, Bash, jq, curl, tar,
-sha256sum, shellcheck and redis-server are required for the Linux amd64 quality
-runner. The Go tests also run directly on supported Go platforms; the Redis
-integration fixture uses an isolated Unix socket. `make tools` installs pinned
-engineering tools into `.tools/bin`, outside the product modules.
+Go 1.26.12 or newer, Python 3.14.10 (see `.python-version`), Git with SHA-256 support,
+GNU Make, Bash, jq, curl, tar, sha256sum, shellcheck and redis-server are required
+for the Linux amd64 quality runner. Run `make tools` to install pinned and
+checksum-verified engineering tools into `.tools`, outside product modules.
+Go tests also run directly on supported Go platforms; the Redis integration
+fixture uses an isolated Unix socket.
 
 ```sh
 git switch -c feat/my-change
@@ -19,10 +20,24 @@ make check
 ```
 
 `make check` runs manifest verification, lint (including depguard), dependency
-graph checks (including negative policy fixtures), standalone and workspace tests/builds, race detection, API and
-released-adapter compatibility, CI lint and vulnerability scanning. Checks do
-not format or rewrite committed manifests; use `make fmt` to format explicitly.
-Run `make fuzz` to exercise callback encoding with the native Go fuzzer.
+graph checks and negative policy fixtures, standalone and workspace tests/builds,
+race detection, coverage, API and released-adapter compatibility, CI lint,
+vulnerability scans, and agent/documentation checks. Checks do not
+format or rewrite committed manifests; run `make fmt` explicitly. Run
+`make fuzz` to exercise callback encoding with the native Go fuzzer.
+
+Run `make coverage` for per-module production statement coverage and changed-line
+coverage. Profiles and Cobertura/Markdown reports are written under `.tools/coverage`.
+The committed `.coverage-floors.tsv` records a non-decreasing floor by module;
+raise it as coverage improves, never lower it to pass a check. `diff-cover` requires
+80% coverage of changed executable production lines against `origin/main` (CI uses
+the PR's actual base revision). Examples and the shared test harness are excluded
+from production totals, and tests still compile and run.
+
+Use `make hooks` to opt in to repository-local Git hooks. Pre-commit scans only
+staged file contents for formatting; pre-push runs the existing Make
+checks. Hooks are convenience, not a bypass of protected CI. Keep the aggregate
+check current instead of introducing a second toolchain configuration.
 
 ## Changes and review
 
@@ -41,7 +56,10 @@ Run `make fuzz` to exercise callback encoding with the native Go fuzzer.
   latest stable tag and runs released store adapter tests against the candidate
   bot module. A temporary replacement is created only in the isolated test copy.
 - Do not weaken a gate to pass it. Explain narrow `nolint` directives and update
-  any relevant contract documentation with the code.
+  any relevant contract documentation with the code. Security exceptions require
+  maintainer approval, a specific reason and a review date.
+- Write concise Conventional Commit messages. Dependency updates are grouped by
+  module in Dependabot and delayed by a seven-day cooldown for new releases.
 
 ## Release
 

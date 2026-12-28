@@ -31,6 +31,9 @@ jobs:
         with:
           go-version-file: go.work
           cache: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version-file: .python-version
       - name: Install local test fixture
         run: sudo apt-get update && sudo apt-get install -y --no-install-recommends redis-server
       - name: Check proposed version and exact revision

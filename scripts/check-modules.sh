@@ -16,11 +16,15 @@ while IFS= read -r dir; do
                 go mod tidy -diff
                 go mod verify
                 ;;
-            lint) GOWORK="$root/go.work" "${GOLANGCI_LINT:-$root/.tools/bin/golangci-lint-2.16.0}" run --config "$root/.golangci.yml" ./... ;;
+            lint) GOWORK="$root/go.work" "${GOLANGCI_LINT:-$root/.tools/bin/golangci-lint}" run --config "$root/.golangci.yml" ./... ;;
             test)
                 go test -mod=readonly -count=1 ./...
                 mkdir -p "$root/.tools/coverage"
-                GOWORK="$root/go.work" go test -mod=readonly -count=1 -coverprofile="$root/.tools/coverage/${dir//\//-}.cover.out" ./...
+                # Instrument production packages across package-level tests; neither
+                # example executables nor the test-only contract harness inflate totals.
+                coverpkg=$(GOWORK="$root/go.work" go list -mod=readonly -f '{{if ne .Name "main"}}{{.ImportPath}}{{end}}' ./... | awk 'NF && !/\/dialogue\/storetest(\/|$)/' | paste -sd, -)
+                [[ -n "$coverpkg" ]] || { echo "No production packages in $dir" >&2; exit 1; }
+                GOWORK="$root/go.work" go test -mod=readonly -count=1 -covermode=atomic -coverpkg="$coverpkg" -coverprofile="$root/.tools/coverage/${dir//\//-}.cover.out" ./...
                 ;;
             race)
                 go test -mod=readonly -race -count=1 ./...
@@ -34,7 +38,7 @@ while IFS= read -r dir; do
                 # Invoke the selected compiler directly rather than a wrapper whose
                 # exec may otherwise report a different toolchain to go/packages.
                 goroot=$(go env GOROOT)
-                PATH="$goroot/bin:$PATH" GOTOOLCHAIN=local "${GOVULNCHECK:-$root/.tools/bin/govulncheck-v1.11.0}" ./...
+                PATH="$goroot/bin:$PATH" GOTOOLCHAIN=local "${GOVULNCHECK:-$root/.tools/bin/govulncheck}" ./...
                 ;;
             *) echo "unknown module check: $mode" >&2; exit 2 ;;
         esac

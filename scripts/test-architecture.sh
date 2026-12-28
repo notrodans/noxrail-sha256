@@ -19,7 +19,7 @@ rejects() {
 
 depguard() (
     cd "$tmp/telegram/bot"
-    GOWORK="$tmp/go.work" "$root/.tools/bin/golangci-lint-2.16.0" run --enable-only=depguard --config "$tmp/.golangci.yml" ./...
+    GOWORK="$tmp/go.work" "$root/.tools/bin/golangci-lint" run --enable-only=depguard --config "$tmp/.golangci.yml" ./...
 )
 
 printf 'package dialogue\nimport _ "github.com/notrodans/noxrail/telegram/bot/ui"\n' > "$tmp/telegram/bot/dialogue/violation.go"

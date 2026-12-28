@@ -11,6 +11,7 @@ Noxrail is a multi-module Go monorepo. Read [CONTEXT.md](CONTEXT.md) and
 - Update local contracts and tests when public behavior changes. Prefer focused changes.
 
 Follow [CONTRIBUTING.md](CONTRIBUTING.md) for local quality checks and delivery.
+Keep coverage floors monotonic and test changed executable lines.
 Use a focused PR; do not bypass CI or release immutable module tags without
 maintainer authorization. Run `make check` before proposing a change; use
 `make fmt` for explicit formatting. Record which relevant checks were not run.

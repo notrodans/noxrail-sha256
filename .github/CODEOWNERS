@@ -8,3 +8,7 @@
 /**/AGENTS.md @notrodans
 /**/CONTEXT.md @notrodans
 /LICENSE @notrodans
+/.coverage-floors.tsv @notrodans
+/.python-version @notrodans
+/.rumdl.toml @notrodans
+/.githooks/ @notrodans

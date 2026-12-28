@@ -4,7 +4,7 @@ cd "$(dirname "${BASH_SOURCE[0]}")/.."
 root=$PWD
 modules=$(scripts/modules.sh)
 command -v redis-server >/dev/null || { echo 'redis-server is required for reverse compatibility tests' >&2; exit 1; }
-api=${APIDIFF:-$root/.tools/bin/apidiff-v0.0.0-20261210151726-b1bff2ab1152}
+api=${APIDIFF:-$root/.tools/bin/apidiff}
 tmp=$(mktemp -d)
 trap 'rm -rf -- "$tmp"' EXIT
 export GOWORK=off GOFLAGS=-mod=readonly

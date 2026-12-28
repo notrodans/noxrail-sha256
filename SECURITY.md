@@ -8,3 +8,5 @@ Do not publish secrets, live bot tokens or application data in GitHub issues.
 The maintained versions are the latest releases of each module. Vulnerability
 fixes are evaluated for supported public contracts; do not rely on development
 branches for production security updates.
+
+Vulnerability scanning uses govulncheck against the Go module graphs.
