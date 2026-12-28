@@ -4,7 +4,7 @@ go 1.26.12
 
 require (
 	github.com/notrodans/noxrail/telegram/bot v0.1.0
-	github.com/redis/go-redis/v9 v9.23.0
+	github.com/redis/go-redis/v9 v9.24.1
 )
 
 require (
