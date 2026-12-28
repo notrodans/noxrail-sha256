@@ -1,7 +1,7 @@
-go 1.26.11
+go 1.26.12
 
 use (
- ./telegram/bot
- ./telegram/store/bbolt
- ./telegram/store/redis
+	./telegram/bot
+	./telegram/store/bbolt
+	./telegram/store/redis
 )

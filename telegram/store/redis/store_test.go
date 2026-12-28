@@ -27,7 +27,7 @@ func fixture(t *testing.T) *redis.Client {
 	}
 	t.Cleanup(func() { _ = os.RemoveAll(dir) })
 	socket := filepath.Join(dir, "r.sock")
-	cmd := exec.Command(binary, "--port", "0", "--unixsocket", socket, "--unixsocketperm", "700", "--save", "", "--appendonly", "no", "--dir", dir, "--loglevel", "warning")
+	cmd := exec.CommandContext(t.Context(), binary, "--port", "0", "--unixsocket", socket, "--unixsocketperm", "700", "--save", "", "--appendonly", "no", "--dir", dir, "--loglevel", "warning")
 	if err = cmd.Start(); err != nil {
 		t.Fatal(err)
 	}

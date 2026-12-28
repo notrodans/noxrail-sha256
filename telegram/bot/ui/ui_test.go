@@ -1,9 +1,10 @@
 package ui_test
 
 import (
+	"testing"
+
 	"github.com/notrodans/noxrail/telegram/bot/callback"
 	"github.com/notrodans/noxrail/telegram/bot/ui"
-	"testing"
 )
 
 func TestComponents(t *testing.T) {

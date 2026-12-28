@@ -1,0 +1,63 @@
+version: "2"
+run:
+  relative-path-mode: cfg
+  tests: true
+  timeout: 5m
+linters:
+  default: none
+  enable:
+    - bodyclose
+    - depguard
+    - errcheck
+    - errorlint
+    - govet
+    - ineffassign
+    - nilerr
+    - noctx
+    - nolintlint
+    - staticcheck
+    - unused
+  settings:
+    nolintlint:
+      require-explanation: true
+      require-specific: true
+      allow-unused: false
+    depguard:
+      rules:
+        production-no-test-support:
+          list-mode: lax
+          files: ["!$test", "!**/dialogue/storetest/**"]
+          deny:
+            - pkg: testing
+              desc: Use testing only in tests and the store contract suite.
+            - pkg: github.com/notrodans/noxrail/telegram/bot/dialogue/storetest
+              desc: Store contract helpers are test-only.
+        bot:
+          list-mode: strict
+          files: ["**/telegram/bot/**"]
+          allow: ["$gostd", "github.com/mymmrac/telego", "github.com/notrodans/noxrail/telegram/bot/"]
+        dialogue-core:
+          list-mode: strict
+          files: ["**/telegram/bot/dialogue/*.go", "!$test"]
+          allow: ["$gostd", "github.com/mymmrac/telego"]
+        store-bbolt:
+          list-mode: strict
+          files: ["**/telegram/store/bbolt/**"]
+          allow: ["$gostd", "go.etcd.io/bbolt", "github.com/mymmrac/telego", "github.com/notrodans/noxrail/telegram/bot/", "github.com/notrodans/noxrail/telegram/store/bbolt$"]
+        store-redis:
+          list-mode: strict
+          files: ["**/telegram/store/redis/**"]
+          allow: ["$gostd", "github.com/redis/go-redis/v9", "github.com/notrodans/noxrail/telegram/bot/", "github.com/notrodans/noxrail/telegram/store/redis$"]
+        bbolt-implementation:
+          list-mode: strict
+          files: ["**/telegram/store/bbolt/**", "!$test"]
+          allow: ["$gostd", "go.etcd.io/bbolt", "github.com/notrodans/noxrail/telegram/bot/dialogue$"]
+        redis-implementation:
+          list-mode: strict
+          files: ["**/telegram/store/redis/**", "!$test"]
+          allow: ["$gostd", "github.com/redis/go-redis/v9", "github.com/notrodans/noxrail/telegram/bot/dialogue$"]
+formatters:
+  enable: [gofmt, goimports]
+issues:
+  max-issues-per-linter: 0
+  max-same-issues: 0

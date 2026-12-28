@@ -24,7 +24,8 @@ func TestWebhookLifecycle(t *testing.T) {
 	root := &telegohandler.HandlerGroup{}
 	var received atomic.Int32
 	root.Handle(func(_ *telegohandler.Context, _ telego.Update) error { received.Add(1); return nil })
-	listener, err := net.Listen("tcp", "127.0.0.1:0")
+	var listenConfig net.ListenConfig
+	listener, err := listenConfig.Listen(t.Context(), "tcp", "127.0.0.1:0")
 	if err != nil {
 		t.Fatal(err)
 	}

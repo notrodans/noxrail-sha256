@@ -1,6 +1,6 @@
 module github.com/notrodans/noxrail/telegram/bot
 
-go 1.26.11
+go 1.26.12
 
 require github.com/mymmrac/telego v1.14.0
 

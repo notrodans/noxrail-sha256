@@ -41,7 +41,11 @@ func TestNativeWebhookDialogueRetry(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	defer db.Close()
+	t.Cleanup(func() {
+		if err := db.Close(); err != nil {
+			t.Error(err)
+		}
+	})
 	base, err := bbolt.New(db, "dialogue")
 	if err != nil {
 		t.Fatal(err)
@@ -82,7 +86,7 @@ func TestNativeWebhookDialogueRetry(t *testing.T) {
 		t.Fatal(err)
 	}
 	post := func(body string, want int) {
-		req := httptest.NewRequest(http.MethodPost, "/telegram", strings.NewReader(body))
+		req := httptest.NewRequestWithContext(t.Context(), http.MethodPost, "/telegram", strings.NewReader(body))
 		req.Header.Set("X-Telegram-Bot-Api-Secret-Token", "fixture")
 		w := httptest.NewRecorder()
 		h.ServeHTTP(w, req)
@@ -114,7 +118,11 @@ func TestPurge(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	defer db.Close()
+	t.Cleanup(func() {
+		if err := db.Close(); err != nil {
+			t.Error(err)
+		}
+	})
 	s, err := bbolt.New(db, "dialogue")
 	if err != nil {
 		t.Fatal(err)
@@ -151,7 +159,11 @@ func TestLostAcknowledgmentAfterCommit(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	defer db.Close()
+	t.Cleanup(func() {
+		if err := db.Close(); err != nil {
+			t.Error(err)
+		}
+	})
 	if err = db.Update(func(tx *bolt.Tx) error { _, err := tx.CreateBucket([]byte("leads")); return err }); err != nil {
 		t.Fatal(err)
 	}
@@ -209,9 +221,8 @@ func TestLostAcknowledgmentAfterCommit(t *testing.T) {
 		if err != nil {
 			return 0, err
 		}
-		defer res.Body.Close()
-		_, _ = io.Copy(io.Discard, res.Body)
-		return res.StatusCode, nil
+		_, readErr := io.Copy(io.Discard, res.Body)
+		return res.StatusCode, errors.Join(readErr, res.Body.Close())
 	}
 	if status, err := post(); err == nil {
 		t.Fatalf("HTTP acknowledgment unexpectedly delivered: %d", status)

@@ -41,7 +41,7 @@ func TestNativeWebhookAcknowledgesOutcome(t *testing.T) {
 	}
 	body := `{"update_id":101,"message":{"message_id":1,"date":1700000000,"chat":{"id":77,"type":"private"},"text":"hello"}}`
 	for _, want := range []int{500, 200} {
-		r := httptest.NewRequest(http.MethodPost, "/telegram", strings.NewReader(body))
+		r := httptest.NewRequestWithContext(t.Context(), http.MethodPost, "/telegram", strings.NewReader(body))
 		r.Header.Set("X-Telegram-Bot-Api-Secret-Token", "fixture")
 		w := httptest.NewRecorder()
 		h.ServeHTTP(w, r)
@@ -66,7 +66,7 @@ func TestWebhookRejectsInvalidRequests(t *testing.T) {
 	}{
 		{"GET", "fixture", "{}", 405}, {"POST", "wrong", "{}", 401}, {"POST", "fixture", "{", 400}, {"POST", "fixture", "{}", 400}, {"POST", "fixture", strings.Repeat("x", 65), 413}, {"POST", "fixture", `{"update_id":2}`, 200},
 	} {
-		r := httptest.NewRequest(tt.method, "/", strings.NewReader(tt.body))
+		r := httptest.NewRequestWithContext(t.Context(), tt.method, "/", strings.NewReader(tt.body))
 		r.Header.Set("X-Telegram-Bot-Api-Secret-Token", tt.secret)
 		w := httptest.NewRecorder()
 		h.ServeHTTP(w, r)
