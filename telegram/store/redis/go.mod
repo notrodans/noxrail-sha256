@@ -1,6 +1,6 @@
 module github.com/notrodans/noxrail/telegram/store/redis
 
-go 1.26.11
+go 1.26.12
 
 require (
 	github.com/notrodans/noxrail/telegram/bot v0.1.0

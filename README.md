@@ -5,11 +5,9 @@ and provides synchronous update ingress, typed interaction helpers and optional 
 
 ## Install
 
-Use Go 1.26.11 or newer. While the repository is private, configure GitHub
-credentials with read access and keep the module path out of public Go proxies:
+Use Go 1.26.12 or newer:
 
 ```sh
-export GOPRIVATE=github.com/notrodans/noxrail
 go get github.com/notrodans/noxrail/telegram/bot@v0.1.0
 ```
 
@@ -20,21 +18,16 @@ go get github.com/notrodans/noxrail/telegram/store/bbolt@v0.1.0
 go get github.com/notrodans/noxrail/telegram/store/redis@v0.1.0
 ```
 
-Use the existing Git credential helper (for GitHub CLI, `gh auth setup-git`)
-with an account authorized for the private repository. Never embed credentials
-in module URLs or manifests.
-
 ## Develop
 
-Use Go 1.26.11 or newer. From the repository root:
+Run the repository quality gates from its root:
 
 ```sh
-go test ./telegram/bot/... ./telegram/store/bbolt/... ./telegram/store/redis/...
-go test -race ./telegram/bot/... ./telegram/store/bbolt/... ./telegram/store/redis/...
+mise run check
 ```
 
-The Redis adapter integration tests spawn an isolated redis-server/Valkey on a temporary
-Unix socket. Install redis-server/Valkey to run them; without it those tests skip.
+See [CONTRIBUTING.md](CONTRIBUTING.md) for tooling, isolated fixtures, compatibility
+checks and the release process.
 
 ## Run an example
 
@@ -72,3 +65,7 @@ Release tags follow the module directory, for example `telegram/bot/v0.1.0`.
 
 The dialogue example uses in-memory presentation state and does not create a durable
 commercial record. Choose a persistent store for state that must survive restart.
+
+## License
+
+[Apache License 2.0](LICENSE).

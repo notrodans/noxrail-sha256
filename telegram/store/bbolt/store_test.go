@@ -50,7 +50,11 @@ func TestReopen(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	defer db.Close()
+	t.Cleanup(func() {
+		if err := db.Close(); err != nil {
+			t.Error(err)
+		}
+	})
 	s, err = bbolt.New(db, "dialogue")
 	if err != nil {
 		t.Fatal(err)

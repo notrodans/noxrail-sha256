@@ -1,0 +1,23 @@
+min_version = "2026.12.21"
+
+[tools]
+hk = { version = "2.19.0", workflow = "release.yml" }
+golangci-lint = "2.16.0"
+arbitre = "3.2.0"
+zizmor = "1.33.1"
+"github:agent-sh/agnix" = { version = "0.68.0", asset_pattern = "agnix-x86_64-unknown-linux-gnu.tar.gz" }
+typos = "1.53.0"
+rumdl = "0.4.4"
+lychee = "0.25.0"
+shellcheck = "0.12.0"
+"go:golang.org/x/exp/cmd/apidiff" = "v0.0.0-20261210151726-b1bff2ab1152"
+"go:golang.org/x/vuln/cmd/govulncheck" = "v1.11.0"
+
+[tasks.check]
+run = "make check"
+
+[tasks.fix]
+run = "make fmt"
+
+[tasks.hooks]
+run = "hk install --mise"

@@ -1,0 +1,49 @@
+name: Release preflight
+on:
+  workflow_dispatch:
+    inputs:
+      module:
+        description: Independently versioned module directory
+        required: true
+        type: choice
+        options:
+          - telegram/bot
+          - telegram/store/bbolt
+          - telegram/store/redis
+      version:
+        description: Proposed semantic version (v0.x.y or v1.x.y)
+        required: true
+        type: string
+permissions:
+  contents: read
+jobs:
+  preflight:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Require main
+        run: test "$GITHUB_REF" = refs/heads/main
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
+        with:
+          go-version-file: go.work
+          cache: false
+      - uses: jdx/mise-action@a5ec3d509d64a7ab52a24d42140b1d69468bb72d # v5.7.1
+        with:
+          version: '2026.12.21'
+      - name: Install local test fixture
+        run: sudo apt-get update && sudo apt-get install -y --no-install-recommends redis-server
+      - name: Check proposed version and exact revision
+        env:
+          MODULE_DIR: ${{ inputs.module }}
+          VERSION: ${{ inputs.version }}
+        run: scripts/check-release.sh "$MODULE_DIR" "$VERSION"
+      - run: mise run check
+      - name: Verify unchanged candidate
+        env:
+          MODULE_DIR: ${{ inputs.module }}
+          VERSION: ${{ inputs.version }}
+        run: scripts/check-release.sh "$MODULE_DIR" "$VERSION"

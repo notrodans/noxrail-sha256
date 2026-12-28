@@ -1,0 +1,14 @@
+# Governance, release and quality policies
+/.github/ @notrodans
+/.golangci.yml @notrodans
+/Makefile @notrodans
+/scripts/ @notrodans
+/go.work @notrodans
+/**/go.mod @notrodans
+/**/AGENTS.md @notrodans
+/**/CONTEXT.md @notrodans
+/LICENSE @notrodans
+/codecov.yml @notrodans
+/mise.toml @notrodans
+/.rumdl.toml @notrodans
+/hk.pkl @notrodans

@@ -1,0 +1,3 @@
+[default.extend-words]
+# Proper name of the GitHub Actions linter, not an English misspelling.
+arbitre = "arbitre"
